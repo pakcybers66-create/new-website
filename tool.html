@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY FREE TOOL</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #001f3f, #0074D9);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      width: 320px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      background: #0074D9;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #005bb5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔗 Tool Page</h2>
+    <p>Paste your link and open it:</p>
+    <input type="text" id="linkInput" placeholder="Enter your link here...">
+    <button onclick="openLink()">Open Link</button>
+    <br><br>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // Check if user is logged in
+    if (!localStorage.getItem("loggedInUser")) {
+      window.location.href = "index.html"; // back to login
+    }
+
+    function openLink() {
+      let url = document.getElementById("linkInput").value;
+      if (url) {
+        window.open(url, "_blank");
+      } else {
+        alert("Please enter a valid link!");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
